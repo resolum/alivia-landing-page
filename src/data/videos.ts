@@ -24,17 +24,13 @@ export interface VideoItem {
   temporary?: boolean;
 }
 
-// 1080p web encodes; WebM is offered first, MP4 covers browsers without VP9.
-const PRODUCT_VIDEO = "/videos/alivia-producto.mp4";
-const PRODUCT_VIDEO_WEBM = "/videos/alivia-producto.webm";
-const PRODUCT_POSTER = "/videos/alivia-producto-poster.webp";
+// YouTube video ID; VideoPlayer builds the youtube-nocookie embed from it.
+const PRODUCT_VIDEO_ID = "zkeh8xSg6a8";
 
 export const getProductVideo = (lang: Lang): VideoItem => ({
   id: "product",
-  provider: "file",
-  source: PRODUCT_VIDEO,
-  webmSource: PRODUCT_VIDEO_WEBM,
-  poster: PRODUCT_POSTER,
+  provider: "youtube",
+  source: PRODUCT_VIDEO_ID,
   title:
     lang === "es"
       ? "Presentación del producto Alivia"
@@ -43,11 +39,9 @@ export const getProductVideo = (lang: Lang): VideoItem => ({
     lang === "es"
       ? "Recorrido por el dispositivo Alivia y los módulos que permiten controlar la luz, la puerta y la ventana por voz."
       : "A walkthrough of the Alivia device and the modules that enable voice control of lights, doors, and windows.",
-  duration: "00:32",
-  // TODO: add alivia-producto.es.vtt / .en.vtt to public/videos/ and list them here; until then the
-  // transcript section covers the spoken content.
+  // Captions are served by YouTube's player; the transcript section covers the spoken content.
   captions: [],
-  externalUrl: PRODUCT_VIDEO,
+  externalUrl: `https://youtu.be/${PRODUCT_VIDEO_ID}`,
 });
 
 export const getTeamVideo = (lang: Lang): VideoItem => ({
