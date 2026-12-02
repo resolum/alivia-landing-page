@@ -47,7 +47,7 @@ export const getProductVideo = (lang: Lang): VideoItem => ({
 export const getTeamVideo = (lang: Lang): VideoItem => ({
   id: "team",
   provider: "youtube",
-  source: "https://www.youtube.com/embed/VIDEO_ID_HERE?autoplay=1",
+  source: "edk_lwt39LY",
   title:
     lang === "es" ? "Presentación del equipo" : "Team presentation",
   description:
@@ -55,6 +55,5 @@ export const getTeamVideo = (lang: Lang): VideoItem => ({
       ? "Conoce al equipo responsable del desarrollo de Alivia."
       : "Meet the team behind Alivia.",
   captions: [],
-  externalUrl: `https://www.youtube.com/embed/VIDEO_ID_HERE?autoplay=1`,
-  temporary: true,
+  externalUrl: "https://youtu.be/edk_lwt39LY?si=mKDM6nYUyxjIcHzh",
 });
